@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Flor Animada</title>
+<style>
+  body { margin: 0; background: black; overflow: hidden; }
+  canvas { display: block; }
+</style>
+</head>
+<body>
+<canvas id="flor"></canvas>
+<script>
+const canvas = document.getElementById('flor');
+const ctx = canvas.getContext('2d');
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let width = canvas.width;
+let height = canvas.height;
+let cx = width/2;
+let cy = height/2;
+
+// ---------------- Flor ----------------
+function drawPetal(x, y, radius) {
+  ctx.beginPath();
+  ctx.arc(x, y, radius, 0, Math.PI, false);
+  ctx.strokeStyle = '#FFA216';
+  ctx.lineWidth = 2;
+  ctx.stroke();
+}
+
+function drawFlower() {
+  for (let i=0; i<16; i++){
+    for (let j=0; j<18; j++){
+      let radius = 150 - j*6;
+      drawPetal(cx, cy-radius, radius);
+    }
+  }
+}
+
+// ---------------- Centro de la flor ----------------
+function drawCenter() {
+  const phi = 137.508 * Math.PI / 180;
+  ctx.fillStyle = '#8B4513';
+  for (let i=0; i<110; i++){
+    let r = 4 * Math.sqrt(i);
+    let theta = i * phi;
+    let x = cx + r * Math.cos(theta);
+    let y = cy + r * Math.sin(theta);
+    ctx.beginPath();
+    ctx.arc(x, y, 4, 0, 2*Math.PI);
+    ctx.fill();
+  }
+}
+
+// ---------------- Ejecutar ----------------
+drawFlower();
+drawCenter();
+</script>
+</body>
+</html>
